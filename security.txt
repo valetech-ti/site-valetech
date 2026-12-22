@@ -1,0 +1,5 @@
+Contact: mailto:correio@valetech.com.br
+Expires: 2027-12-22T03:00:00.000Z
+Preferred-Languages: pt-BR, en
+Canonical: https://www.valetech.com.br/security.txt
+Policy: https://www.valetech.com.br/seguranca.html

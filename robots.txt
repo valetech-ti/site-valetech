@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /obrigado.html
+Sitemap: https://www.valetech.com.br/sitemap.xml
