@@ -14,7 +14,7 @@
 <link rel="canonical" href="https://www.valetech.com.br/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "ValeTech Tecnologia em Infraestrutura", "url": "https://www.valetech.com.br/", "telephone": "+55 12 3962-7338", "email": "correio@valetech.com.br", "address": {"@type": "PostalAddress", "addressLocality": "Jacareí", "addressRegion": "SP", "addressCountry": "BR"}, "areaServed": ["Vale do Paraíba", "São Paulo"], "openingHours": "Mo-Fr 08:00-18:00", "sameAs": ["https://www.instagram.com/valetech.com.br", "https://www.linkedin.com/company/valetech-ti-ltda"]}</script>
 <meta name="theme-color" content="#141414">
-<link rel="icon" href="favicon.ico?v=34" sizes="48x48"><link rel="icon" href="icone.svg?v=34" type="image/svg+xml"><link rel="icon" href="icone-192.png?v=34" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=34">
+<link rel="icon" href="favicon.ico?v=54" sizes="48x48"><link rel="icon" href="icone.svg?v=54" type="image/svg+xml"><link rel="icon" href="icone-192.png?v=54" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=54">
 <style>@font-face{font-family:'Sora';src:url(sora.woff2) format('woff2');font-weight:100 800;font-style:normal;font-display:swap}@font-face{font-family:'Inter';src:url(inter.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}@font-face{font-family:'Saira';src:url(saira.woff2) format('woff2');font-weight:800;font-style:italic;font-display:swap}@font-face{font-family:'JetBrains Mono';src:url(jetbrains.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
 :root{
   --bg:#141414; --bg2:#1c1c1c; --card:#232323; --line:#333;
@@ -1300,24 +1300,28 @@ function luz(px,py,r,a,o){x.globalAlpha=a;x.drawImage(o?so:sp,px-r,py-r,r*2,r*2)
 // caminho em linha reta por pontos, em velocidade constante
 function reta(pts){var c=[0];for(var i=1;i<pts.length;i++)c[i]=c[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);var T=c[c.length-1]||1;return function(e){var d=e*T,i=1;while(i<pts.length-1&&d>c[i])i++;var k=(d-c[i-1])/((c[i]-c[i-1])||1);return[pts[i-1][0]+(pts[i][0]-pts[i-1][0])*k,pts[i-1][1]+(pts[i][1]-pts[i-1][1])*k]}}
 function suave(g){return function(e){var m=Math.min(.11,e,1-e),a=[0,0],i,o;if(m<=0)return g(e);for(i=-4;i<=4;i++){o=g(e+m*i/4);a[0]+=o[0]/9;a[1]+=o[1]/9}return a}}
-// entrada: cada luz corre pela própria fileira; a coluna inteira acende junto
-var FL=[0,1,2,3,4].map(function(r){return L.filter(function(l){return l[4]===r})});
-FL.forEach(function(f){if(!f.length)return;var z=f[f.length-1];f.forEach(function(l){P.push({s:20+l[3]*95,t:800,g:suave(reta([[W+40,z[1]],z,l])),d:l,r:11*u,n:20,q:.011,o:l[5]})})});
-window.vtLetras=function(h){alvo=h;var esp=Math.max(0,1850-(performance.now()-t0));setTimeout(function(){if(!vivo)return;html=h.innerHTML;
-var C=[];[].forEach.call(h.querySelectorAll(".w"),function(w){var t=w.textContent;w.textContent="";[].forEach.call(t,function(ch){var s=D.createElement("span");s.className="vl";s.textContent=ch;w.appendChild(s);C.push(s)})});
-var agora=performance.now()-t0,ult=0;h.classList.add("led");
 // luz nº i nasce em volta da tela inteira (ângulo áureo: bem espalhado) e vem em arco até o destino
 function fora(i){var an=i*2.39996;return[W/2+Math.cos(an)*W*.62,Hh/2+Math.sin(an)*Hh*.66]}
 function arco(a,d,k){var x=d[0]-a[0],y=d[1]-a[1],b=[a[0]+x*.3-y*k*.34,a[1]+y*.3+x*k*.34],c=[a[0]+x*.78-y*k*.2,a[1]+y*.78+x*k*.2];return function(z){var m=1-z;return[m*m*m*a[0]+3*m*m*z*b[0]+3*m*z*z*c[0]+z*z*z*d[0],m*m*m*a[1]+3*m*m*z*b[1]+3*m*z*z*c[1]+z*z*z*d[1]]}}
+// entrada: o mesmo tipo de luz que escreve as letras; cada uma pousa em um LED do rack
+var Q=[],els=[].slice.call(D.querySelectorAll("#intro .leds i"));els.forEach(function(e){e.style.animation="none"});
+L.forEach(function(l,i){var s=20+(i*7%L.length)/L.length*560,du=880+(i%4)*45;P.push({s:s,t:du,len:.17,g:arco(fora(i),l,i%2?1:-1),d:l,r:11*u,n:20,o:l[5]});Q.push({l:l,s:s+du-40,f:1e9,r:Math.max(7,l[2]*.5)})});
+window.vtLetras=function(h){alvo=h;var esp=Math.max(0,1800-(performance.now()-t0));setTimeout(function(){if(!vivo)return;html=h.innerHTML;
+var C=[];[].forEach.call(h.querySelectorAll(".w"),function(w){var t=w.textContent;w.textContent="";[].forEach.call(t,function(ch){var s=D.createElement("span");s.className="vl";s.textContent=ch;w.appendChild(s);C.push(s)})});
+var agora=performance.now()-t0,ult=0;h.classList.add("led");
 var B=C.map(function(s){return s.getBoundingClientRect()});
-C.forEach(function(s,i){var b=B[i],d=[b.left+b.width/2,b.top+b.height*.52],st=agora+i*36,du=1050+(i%4)*50,k=i%2?1:-1;
-P.push({s:st,t:du,g:arco(fora(i),d,k),d:d,r:12*u,n:22,q:.009,o:i%7===3});P.push({s:st+60,t:du-60,g:arco(fora(i*3+20.5),d,-k),d:d,r:7.5*u,n:12,q:.011,o:i%5===1});s.style.animationDelay=(st+du-agora-25)+"ms";ult=Math.max(ult,st+du)});
-[].forEach.call(D.querySelectorAll(".hero .mon-ic"),function(e,i){var b=e.getBoundingClientRect(),d=[b.left+b.width/2,b.top+b.height/2];if(d[1]>Hh)return;P.push({s:agora+300+i*150,t:1150,g:arco(fora(i*2+7.3),d,i%2?1:-1),d:d,r:13*u,n:24,q:.009,o:i===2})});
+// cada letra é escrita por uma luz que já estava acesa no rack
+var n=Q.length,usa=function(i,st){if(!n)return fora(i);var q=Q[(i*7+3)%n];q.f=q.f>9e8?st:Math.max(q.f,st);return q.l};
+C.forEach(function(s,i){var b=B[i],d=[b.left+b.width/2,b.top+b.height*.52],st=agora+i*31,du=1000+(i%4)*50;
+P.push({s:st,t:du,g:arco(usa(i,st),d,i%2?1:-1),d:d,r:12*u,n:22,q:.009,o:n?Q[(i*7+3)%n].l[5]:i%7===3});s.style.animationDelay=(st+du-agora-25)+"ms";ult=Math.max(ult,st+du)});
+[].forEach.call(D.querySelectorAll(".hero .mon-ic"),function(e,i){var b=e.getBoundingClientRect(),d=[b.left+b.width/2,b.top+b.height/2],st=agora+350+i*170;if(d[1]>Hh)return;P.push({s:st,t:1100,g:arco(usa(C.length+i,st),d,i%2?.7:-.7),d:d,r:13*u,n:24,q:.009,o:i===2})});
+Q.forEach(function(q,i){if(q.f>9e8)q.f=agora+200+i*9});
 fim=ult+800;window.vtBase=agora},esp)};
 function des(t){x.clearRect(0,0,W,Hh);x.globalCompositeOperation="lighter";
+for(var i=0;i<Q.length;i++){var q=Q[i],a=Math.min(1,(t-q.s)/160)*Math.min(1,Math.max(0,(q.f-t)/150+1));if(t<q.s||a<=0)continue;luz(q.l[0],q.l[1],q.r*(1+.05*Math.sin(t/300+i)),a,q.l[5])}
 for(var i=0;i<P.length;i++){var p=P[i],k=(t-p.s)/p.t;if(k<0||k>1.45)continue;
 if(p.pulso&&k<.3)luz(p.a[0],p.a[1],p.pulso*.24*(1+k),.85*(1-k/.3),p.o);
-var ez=function(z){return z<.5?2*z*z:1-Math.pow(-2*z+2,2)/2},len=Math.min(.3,Math.max(.16,p.n*(p.q||.009)*1.15)),z0=Math.min(1,k),z1=Math.max(0,k-len),al=Math.min(1,k*5),pt=[];
+var ez=function(z){return z<.5?2*z*z:1-Math.pow(-2*z+2,2)/2},len=p.len||Math.min(.3,Math.max(.16,p.n*(p.q||.009)*1.15)),z0=Math.min(1,k),z1=Math.max(0,k-len),al=Math.min(1,k*5),pt=[];
 if(z1<z0){for(var j=0;j<=16;j++)pt.push(p.g(ez(z0+(z1-z0)*j/16)));vtRastro(x,pt,p.r*1.05,al*(k>1?Math.pow(Math.max(0,1-(k-1)/len),1.5):1),vtCor[p.o?1:0][0],vtCor[p.o?1:0][1])}
 if(k<=1){var o=p.g(ez(k));luz(o[0],o[1],p.r*.95,al,p.o)}else luz(p.d[0],p.d[1],p.r*(.95+(k-1)*3.4),.75*Math.pow(1-(k-1)/.45,1.6),p.o)}
 x.globalAlpha=1;x.globalCompositeOperation="source-over"}
@@ -1524,7 +1528,7 @@ addEventListener("vt-pronto",function(){vivo=0;cv.remove();if(alvo&&html){alvo.i
 <section class="light" style="padding:70px 0">
   <div class="wrap">
     <div class="sec-h reveal" style="text-align:center;margin:0 auto 30px"><span class="tag">Parceiros e tecnologias</span><h2>Tecnologias com que trabalhamos</h2></div>
-    <ul class="tk3" id="techs"><li style="--i:0"><div class="tg"><b>Microsoft 365</b><span>E-mail e colaboração</span></div></li><li style="--i:1"><div class="tg"><b>SQL Server</b><span>Banco de dados</span></div></li><li style="--i:2"><div class="tg"><b>Bitdefender</b><span>Antivírus</span></div></li><li style="--i:3"><div class="tg"><b>MikroTik</b><span>Firewall e roteamento</span></div></li><li style="--i:4"><div class="tg"><b>Ubiquiti</b><span>Wi-Fi corporativo</span></div></li><li style="--i:5"><div class="tg"><b>Intelbras</b><span>CFTV e alarmes</span></div></li><li style="--i:6"><div class="tg"><b>Hikvision</b><span>Câmeras e acesso</span></div></li><li style="--i:7"><div class="tg"><b>NHS</b><span>Nobreaks</span></div></li><li style="--i:8"><div class="tg"><b>Windows Server</b><span>Servidores e AD</span></div></li><li style="--i:9"><div class="tg"><b>Suporte Remoto</b><span>Seguro e ágil</span></div></li></ul>
+    <ul class="tk3" id="techs"><li style="--i:0" data-2="SharePoint|Arquivos da equipe" aria-label="Microsoft 365: E-mail e colaboração. SharePoint: Arquivos da equipe."><div class="tg"><b>Microsoft 365</b><span>E-mail e colaboração</span></div></li><li style="--i:1"><div class="tg"><b>SQL Server</b><span>Banco de dados</span></div></li><li style="--i:2"><div class="tg"><b>Bitdefender</b><span>Antivírus</span></div></li><li style="--i:3" data-2="Fortinet|Firewall e segurança" aria-label="MikroTik: Firewall e roteamento. Fortinet: Firewall e segurança."><div class="tg"><b>MikroTik</b><span>Firewall e roteamento</span></div></li><li style="--i:4"><div class="tg"><b>Ubiquiti</b><span>Wi-Fi corporativo</span></div></li><li style="--i:5"><div class="tg"><b>Intelbras</b><span>CFTV e alarmes</span></div></li><li style="--i:6"><div class="tg"><b>Hikvision</b><span>Câmeras e acesso</span></div></li><li style="--i:7"><div class="tg"><b>NHS</b><span>Nobreaks</span></div></li><li style="--i:8" data-2="Dell|Servidores físicos" aria-label="Windows Server: Servidores e AD. Dell: Servidores físicos."><div class="tg"><b>Windows Server</b><span>Servidores e AD</span></div></li><li style="--i:9" data-2="TeamViewer|Acesso remoto" aria-label="Suporte Remoto: Seguro e ágil. TeamViewer: Acesso remoto."><div class="tg"><b>Suporte Remoto</b><span>Seguro e ágil</span></div></li></ul>
   </div>
 </section>
 
@@ -1794,12 +1798,15 @@ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){es[0].target.classLis
 
 // tecnologias: as cartas viram sozinhas, duas por vez; com o mouse ou o toque, a carta vira e o LED contorna
 (function(){const box=document.getElementById('techs'),cs=[...box.children],ordem=[0,3,6,9,2,5,8,1,4,7];let t=0,k=0,em=null;
-  const vira=(c,ms)=>{if(c===em)return;c.classList.add('flip');setTimeout(()=>{if(c!==em)c.classList.remove('flip')},ms)},passo=()=>{vira(cs[ordem[k%10]],2300);vira(cs[ordem[(k+5)%10]],2300);k++};
+  // cartas com duas tecnologias: enquanto o verso aparece, a frente troca para a próxima
+  const frente=c=>{const t=getComputedStyle(c.querySelector('.tg')).transform;return t==='none'||new DOMMatrixReadOnly(t).m22>0};
+  const gira=c=>{if(c.classList.contains('flip'))return;const b=c.querySelector('b'),s=c.querySelector('span');if(c.dataset[2]&&!c.pares){c.pares=[[b.textContent,s.textContent],c.dataset[2].split('|')];c.n=0}c.classList.add('flip');if(!c.pares||!frente(c))return;s.textContent=c.pares[c.n][1];clearInterval(c.tr);c.tr=setInterval(()=>{if(!frente(c)){clearInterval(c.tr);c.n=1-c.n;b.textContent=c.pares[c.n][0]}else if(!c.classList.contains('flip'))clearInterval(c.tr)},60)};
+  const vira=(c,ms)=>{if(c===em||c.classList.contains('flip'))return;gira(c);setTimeout(()=>{if(c!==em)c.classList.remove('flip')},ms)},passo=()=>{vira(cs[ordem[k%10]],2300);vira(cs[ordem[(k+5)%10]],2300);k++};
   new IntersectionObserver(es=>{if(es[0].isIntersecting){box.classList.add('in');if(!t&&!RM)t=setInterval(passo,1700)}else{clearInterval(t);t=0}},{threshold:.2}).observe(box);
   cs.forEach(c=>{let para=null;
-    c.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse'||para)return;em=c;c.classList.add('flip');para=RM?()=>{}:bordaLED(c,{solto:1,dur:2600,r:14})});
+    c.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse'||para)return;em=c;gira(c);para=RM?()=>{}:bordaLED(c,{solto:1,dur:2600,r:14})});
     c.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse'||!para)return;para();para=null;em=null;c.classList.remove('flip')});
-    c.addEventListener('click',()=>{if(matchMedia('(hover:hover)').matches||para)return;para=()=>{};em=c;c.classList.add('flip');const fim=()=>{para=null;if(em===c)em=null;c.classList.remove('flip')};if(RM)setTimeout(fim,2500);else bordaLED(c,{uma:1,dur:2200,r:14,pausa:0,fim})})})})();
+    c.addEventListener('click',()=>{if(matchMedia('(hover:hover)').matches||para)return;para=()=>{};em=c;gira(c);const fim=()=>{para=null;if(em===c)em=null;c.classList.remove('flip')};if(RM)setTimeout(fim,2500);else bordaLED(c,{uma:1,dur:2200,r:14,pausa:0,fim})})})})();
 
 
 // segmentos: destaque que percorre os cards
